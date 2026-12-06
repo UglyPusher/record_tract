@@ -1,0 +1,6 @@
+{
+  "version": 6,
+  "configurePresets": [{ "name": "local", "inherits": "wsl-linux" }],
+  "buildPresets": [{ "name": "local", "configurePreset": "local" }],
+  "testPresets": [{ "name": "local", "configurePreset": "local", "output": { "outputOnFailure": true } }]
+}

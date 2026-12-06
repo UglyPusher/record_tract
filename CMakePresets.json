@@ -1,0 +1,42 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "wsl-linux",
+      "displayName": "WSL Linux",
+      "generator": "Ninja",
+      "binaryDir": "/tmp/codex-builds/record_tract",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "RECORD_TRACT_BUILD_WAL": "ON",
+        "RECORD_TRACT_BUILD_EXAMPLES": "ON",
+        "RECORD_TRACT_BUILD_TESTS": "ON"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    {
+      "name": "windows-msvc",
+      "displayName": "Windows MSVC x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": { "value": "x64", "strategy": "set" },
+      "binaryDir": "${sourceDir}/../build/record_tract/windows-msvc",
+      "cacheVariables": {
+        "RECORD_TRACT_BUILD_WAL": "ON",
+        "RECORD_TRACT_BUILD_EXAMPLES": "ON",
+        "RECORD_TRACT_BUILD_TESTS": "ON"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "wsl-linux", "configurePreset": "wsl-linux" },
+    { "name": "windows-msvc-debug", "configurePreset": "windows-msvc", "configuration": "Debug" },
+    { "name": "windows-msvc-release", "configurePreset": "windows-msvc", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "wsl-linux", "configurePreset": "wsl-linux", "output": { "outputOnFailure": true } },
+    { "name": "windows-msvc-debug", "configurePreset": "windows-msvc", "configuration": "Debug", "output": { "outputOnFailure": true } }
+  ]
+}
