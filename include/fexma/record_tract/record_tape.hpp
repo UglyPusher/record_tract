@@ -66,6 +66,9 @@ public:
 
   [[nodiscard]] bool is_open() const noexcept;
   [[nodiscard]] Position head() const noexcept;
+  [[nodiscard]] std::uint32_t capacity() const noexcept {
+    return capacity_;
+  }
   [[nodiscard]] std::uint32_t payload_size() const noexcept {
     return payload_size_;
   }
